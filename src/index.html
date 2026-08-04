@@ -4,10 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Muneeb Hussain | MERN Stack Developer</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070a0f'/%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)' opacity='0.15'/%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2363d2ff'/%3E%3Cstop offset='1' stop-color='%2300ff9d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial Black,sans-serif' font-weight='900' font-size='30' fill='url(%23g)'%3EM%3C/text%3E%3C/svg%3E"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Cabinet+Grotesk:wght@400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Mono:wght@400;500&family=Cabinet+Grotesk:wght@400;700&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -26,6 +31,43 @@
         --glow-strong: 0 0 60px rgba(99, 210, 255, 0.25);
       }
 
+      body[data-theme="light"] {
+        --bg: #f7f9fc;
+        --bg2: #eef3f9;
+        --surface: #ffffff;
+        --surface2: #f4f7fb;
+        --border: rgba(11, 18, 32, 0.08);
+        --text: #0f172a;
+        --text-dim: #526174;
+        --glow: 0 0 24px rgba(13, 59, 102, 0.08);
+        --glow-strong: 0 0 40px rgba(13, 59, 102, 0.12);
+      }
+
+      body[data-theme="light"] nav {
+        background: rgba(247, 249, 252, 0.85);
+        border-bottom: 1px solid rgba(11, 18, 32, 0.08);
+      }
+
+      body[data-theme="light"] nav ul a {
+        color: #526174;
+      }
+
+      body[data-theme="light"] nav ul a:hover {
+        color: #0f172a;
+      }
+
+      body[data-theme="light"] .theme-toggle {
+        border-color: rgba(11, 18, 32, 0.12);
+        background: rgba(11, 18, 32, 0.04);
+        color: #0f172a;
+      }
+
+      body[data-theme="light"] .theme-toggle:hover {
+        border-color: #63d2ff;
+        background: rgba(99, 210, 255, 0.08);
+        color: #63d2ff;
+      }
+
       * {
         margin: 0;
         padding: 0;
@@ -34,6 +76,7 @@
 
       html {
         scroll-behavior: smooth;
+        scroll-padding-top: 120px;
       }
 
       body {
@@ -44,10 +87,10 @@
         cursor: none;
       }
 
-      /* Custom cursor */
+      /* Custom cursor — single dot, no blend mode, no ring */
       .cursor {
-        width: 10px;
-        height: 10px;
+        width: 8px;
+        height: 8px;
         background: var(--accent);
         border-radius: 50%;
         position: fixed;
@@ -55,24 +98,9 @@
         left: 0;
         pointer-events: none;
         z-index: 9999;
-        transition: transform 0.1s ease;
-        mix-blend-mode: screen;
+        transform: translate3d(-4px, -4px, 0);
+        will-change: transform;
       }
-      .cursor-ring {
-        width: 36px;
-        height: 36px;
-        border: 1.5px solid var(--accent);
-        border-radius: 50%;
-        position: fixed;
-        top: 0;
-        left: 0;
-        pointer-events: none;
-        z-index: 9998;
-        transition: all 0.15s ease;
-        opacity: 0.5;
-      }
-
-      /* Animated grid background */
       body::before {
         content: "";
         position: fixed;
@@ -147,6 +175,32 @@
       }
       nav ul a:hover::after {
         width: 100%;
+      }
+
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .theme-toggle {
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.03);
+        color: var(--text);
+        padding: 10px 16px;
+        border-radius: 999px;
+        font-family: "DM Mono", monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .theme-toggle:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        transform: translateY(-1px);
       }
 
       /* ── HERO ── */
@@ -460,72 +514,138 @@
 
       .skills-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-        gap: 16px;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 20px;
       }
 
       .skill-card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 28px 20px;
-        text-align: center;
-        transition: all 0.3s ease;
+        background: transparent;
+        border-radius: 18px;
+        perspective: 1200px;
+        transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
         cursor: none;
-        position: relative;
-        overflow: hidden;
-        group: true;
-      }
-
-      .skill-card::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(
-          135deg,
-          rgba(99, 210, 255, 0.05),
-          transparent
-        );
-        opacity: 0;
-        transition: opacity 0.3s;
-      }
-
-      .skill-card:hover::before {
-        opacity: 1;
       }
 
       .skill-card:hover {
-        border-color: rgba(99, 210, 255, 0.4);
-        transform: translateY(-4px);
-        box-shadow: var(--glow);
+        transform: translateY(-8px);
       }
 
-      .skill-icon {
-        font-size: 2rem;
-        margin-bottom: 12px;
-        display: block;
+      .skill-card-inner {
+        position: relative;
+        width: 100%;
+        height: 230px;
+        transform-style: preserve-3d;
+        transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+      }
+
+      .skill-card:hover .skill-card-inner {
+        transform: rotateY(180deg);
+      }
+
+      .skill-card-face {
+        position: absolute;
+        inset: 0;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        padding: 28px 20px;
+        transition:
+          border-color 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+
+      .skill-card:hover .skill-card-face {
+        border-color: var(--skill-color, rgba(99, 210, 255, 0.4));
+        box-shadow:
+          0 20px 60px rgba(0, 0, 0, 0.4),
+          0 0 30px
+            color-mix(
+              in srgb,
+              var(--skill-color, var(--accent)) 20%,
+              transparent
+            );
+      }
+
+      .skill-card-back {
+        transform: rotateY(180deg);
+      }
+
+      .skill-card-back .skill-name {
+        color: var(--skill-color, var(--accent));
+      }
+
+      .skill-logo-wrap {
+        width: 70px;
+        height: 70px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .skill-card:hover .skill-logo-wrap {
+        background: color-mix(
+          in srgb,
+          var(--skill-color, var(--accent)) 12%,
+          transparent
+        );
+        border-color: color-mix(
+          in srgb,
+          var(--skill-color, var(--accent)) 35%,
+          transparent
+        );
+        box-shadow: 0 0 20px
+          color-mix(in srgb, var(--skill-color, var(--accent)) 20%, transparent);
+      }
+
+      .skill-logo-wrap svg,
+      .skill-logo-wrap img {
+        width: 40px;
+        height: 40px;
       }
 
       .skill-name {
         font-family: "Syne", sans-serif;
         font-weight: 700;
-        font-size: 0.95rem;
+        font-size: 1rem;
         color: var(--text);
-        margin-bottom: 8px;
       }
 
       .skill-desc {
-        font-size: 0.78rem;
+        font-size: 0.8rem;
         color: var(--text-dim);
-        line-height: 1.5;
-        display: none;
+        line-height: 1.6;
+        max-width: 180px;
       }
 
-      .skill-card:hover .skill-desc {
-        display: block;
+      .skill-level {
+        width: 100%;
+        height: 3px;
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 100px;
+        overflow: hidden;
+        margin-top: 4px;
       }
-      .skill-card:hover .skill-icon {
-        display: none;
+
+      .skill-level-fill {
+        height: 100%;
+        border-radius: 100px;
+        background: var(--skill-color, var(--accent));
+        width: 0;
+        transition: width 1s ease 0.2s;
+      }
+      .skill-card.revealed .skill-level-fill {
+        width: var(--skill-pct, 80%);
       }
 
       /* ── PROJECTS ── */
@@ -899,9 +1019,19 @@
       @media (max-width: 768px) {
         nav {
           padding: 16px 20px;
+          gap: 12px;
+          flex-wrap: wrap;
         }
+
+        .nav-actions {
+          width: 100%;
+          justify-content: space-between;
+        }
+
         nav ul {
           gap: 16px;
+          flex-wrap: wrap;
+          justify-content: center;
         }
         nav ul a {
           font-size: 0.75rem;
@@ -914,6 +1044,7 @@
         }
         .skills-grid {
           grid-template-columns: repeat(2, 1fr);
+          gap: 14px;
         }
         .projects-grid {
           grid-template-columns: 1fr;
@@ -933,8 +1064,14 @@
 
       @media (max-width: 480px) {
         nav ul {
-          display: none;
+          gap: 12px;
         }
+
+        .theme-toggle {
+          padding: 9px 12px;
+          font-size: 0.65rem;
+        }
+
         .hero h1 {
           font-size: 2.5rem;
         }
@@ -946,23 +1083,67 @@
           font-size: 1.8rem;
         }
       }
+
+      @media (hover: none), (pointer: coarse) {
+        body {
+          cursor: auto;
+        }
+
+        .cursor {
+          display: none;
+        }
+
+        .skill-card,
+        .project-card,
+        .achievement-card,
+        .edu-card,
+        .contact-card,
+        .resume-btn,
+        .btn-primary,
+        .btn-outline,
+        nav ul a,
+        .theme-toggle {
+          cursor: pointer;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+        .cursor {
+          display: none;
+        }
+        body {
+          cursor: auto;
+        }
+      }
     </style>
   </head>
   <body>
     <!-- Custom Cursor -->
     <div class="cursor" id="cursor"></div>
-    <div class="cursor-ring" id="cursorRing"></div>
 
     <!-- NAV -->
     <nav>
       <a href="#" class="nav-logo">M<span>.</span>H</a>
-      <ul>
-        <li><a href="#About">About</a></li>
-        <li><a href="#Skills">Skills</a></li>
-        <li><a href="#Projects">Projects</a></li>
-        <li><a href="#Achievements">Achievements</a></li>
-        <li><a href="#Contact">Contact</a></li>
-      </ul>
+      <div class="nav-actions">
+        <ul>
+          <li><a href="#About">About</a></li>
+          <li><a href="#Skills">Skills</a></li>
+          <li><a href="#Projects">Projects</a></li>
+          <li><a href="#Achievements">Achievements</a></li>
+          <li><a href="#Contact">Contact</a></li>
+        </ul>
+        <button type="button" class="theme-toggle" id="themeToggle">
+          Toggle theme
+        </button>
+      </div>
     </nav>
 
     <!-- HERO -->
@@ -970,7 +1151,13 @@
       <div class="hero-glow"></div>
       <div class="hero-content">
         <div class="avatar-wrap">
-          <img src="images/1.jpg" alt="Muneeb Hussain" class="hero-avatar" />
+          <img
+            src="images/1.jpg"
+            alt="Muneeb Hussain"
+            class="hero-avatar"
+            width="140"
+            height="140"
+          />
         </div>
         <div class="hero-badge">🟢 Available for Junior Dev Roles</div>
         <h1><span class="name-accent">Muneeb</span><br />Hussain Anjam</h1>
@@ -1025,78 +1212,820 @@
       <div class="section-label">What I Know</div>
       <h2 class="section-title">Tech <span>Stack</span></h2>
       <div class="skills-grid">
-        <div class="skill-card">
-          <span class="skill-icon">⚛️</span>
-          <div class="skill-name">React</div>
-          <div class="skill-desc">
-            Dynamic UIs with Hooks, Context API & component-based architecture.
+        <!-- React -->
+        <div
+          class="skill-card"
+          style="--skill-color: #61dafb; --skill-pct: 90%"
+        >
+          <div class="skill-card-inner">
+            <div class="skill-card-face skill-card-front">
+              <div class="skill-logo-wrap">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg"
+                  alt="React"
+                  loading="lazy"
+                  decoding="async"
+                  width="40"
+                  height="40"
+                />
+              </div>
+              <div class="skill-name">React</div>
+              <div class="skill-level">
+                <div class="skill-level-fill"></div>
+              </div>
+            </div>
+            <div class="skill-card-face skill-card-back">
+              <div class="skill-name">React</div>
+              <div class="skill-desc">
+                Dynamic UIs with Hooks, Context API &amp; component-based
+                architecture.
+              </div>
+            </div>
           </div>
         </div>
-        <div class="skill-card">
-          <span class="skill-icon">🟢</span>
-          <div class="skill-name">Node.js</div>
-          <div class="skill-desc">
-            Scalable server-side apps with Express, middleware & REST API
-            design.
+
+        <!-- Next.js -->
+        <div
+          class="skill-card"
+          style="--skill-color: #c8c8c8; --skill-pct: 80%"
+        >
+          <div class="skill-card-inner">
+            <div class="skill-card-face skill-card-front">
+              <div class="skill-logo-wrap">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg"
+                  alt="Next.js"
+                  style="filter: brightness(0) invert(1)"
+                  loading="lazy"
+                  decoding="async"
+                  width="40"
+                  height="40"
+                />
+              </div>
+              <div class="skill-name">Next.js</div>
+              <div class="skill-level">
+                <div class="skill-level-fill"></div>
+              </div>
+            </div>
+            <div class="skill-card-face skill-card-back">
+              <div class="skill-name">Next.js</div>
+              <div class="skill-desc">
+                Server-side rendering, routing &amp; full-stack React
+                applications.
+              </div>
+            </div>
           </div>
         </div>
-        <div class="skill-card">
-          <span class="skill-icon">🍃</span>
-          <div class="skill-name">MongoDB</div>
-          <div class="skill-desc">
-            Schema design, Mongoose, aggregations & MongoDB Atlas cloud.
+
+        <!-- Node.js -->
+        <div
+          class="skill-card"
+          style="--skill-color: #68a063; --skill-pct: 85%"
+        >
+          <div class="skill-card-inner">
+            <div class="skill-card-face skill-card-front">
+              <div class="skill-logo-wrap">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg"
+                  alt="Node.js"
+                  loading="lazy"
+                  decoding="async"
+                  width="40"
+                  height="40"
+                />
+              </div>
+              <div class="skill-name">Node.js</div>
+              <div class="skill-level">
+                <div class="skill-level-fill"></div>
+              </div>
+            </div>
+            <div class="skill-card-face skill-card-back">
+              <div class="skill-name">Node.js</div>
+              <div class="skill-desc">
+                Scalable server-side apps with Express, middleware &amp; REST
+                API design.
+              </div>
+            </div>
           </div>
         </div>
-        <div class="skill-card">
-          <span class="skill-icon">🚀</span>
-          <div class="skill-name">Express.js</div>
-          <div class="skill-desc">
-            RESTful APIs with auth middleware, CORS config & error handling.
+
+        <!-- Express.js -->
+        <div
+          class="skill-card"
+          style="--skill-color: #c8c8c8; --skill-pct: 85%"
+        >
+          <div class="skill-card-inner">
+            <div class="skill-card-face skill-card-front">
+              <div class="skill-logo-wrap">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg"
+                  alt="Express.js"
+                  style="filter: brightness(0) invert(1)"
+                  loading="lazy"
+                  decoding="async"
+                  width="40"
+                  height="40"
+                />
+              </div>
+              <div class="skill-name">Express.js</div>
+              <div class="skill-level">
+                <div class="skill-level-fill"></div>
+              </div>
+            </div>
+            <div class="skill-card-face skill-card-back">
+              <div class="skill-name">Express.js</div>
+              <div class="skill-desc">
+                RESTful APIs with auth middleware, CORS config &amp; error
+                handling.
+              </div>
+            </div>
           </div>
         </div>
-        <div class="skill-card">
-          <span class="skill-icon">🌐</span>
-          <div class="skill-name">JavaScript</div>
-          <div class="skill-desc">
-            Modern ES6+: async/await, promises, destructuring, functional
-            patterns.
+
+        <!-- Django -->
+        <div
+          class="skill-card"
+          style="--skill-color: #092e20; --skill-pct: 78%"
+        >
+          <div class="skill-card-inner">
+            <div class="skill-card-face skill-card-front">
+              <div class="skill-logo-wrap">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg"
+                  alt="Django"
+                  loading="lazy"
+                  decoding="async"
+                  width="40"
+                  height="40"
+                />
+              </div>
+              <div class="skill-name">Django</div>
+              <div class="skill-level">
+                <div class="skill-level-fill"></div>
+              </div>
+            </div>
+            <div class="skill-card-face skill-card-back">
+              <div class="skill-name">Django</div>
+              <div class="skill-desc">
+                Django &amp; Django REST Framework for robust, scalable
+                backends.
+              </div>
+            </div>
           </div>
         </div>
-        <div class="skill-card">
-          <span class="skill-icon">🔷</span>
-          <div class="skill-name">TypeScript</div>
-          <div class="skill-desc">
-            Type-safe code for better quality, fewer errors, more maintainable
-            apps.
+
+        <!-- Flask -->
+        <div
+          class="skill-card"
+          style="--skill-color: #c8c8c8; --skill-pct: 75%"
+        >
+          <div class="skill-card-inner">
+            <div class="skill-card-face skill-card-front">
+              <div class="skill-logo-wrap">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flask/flask-original.svg"
+                  alt="Flask"
+                  style="filter: brightness(0) invert(1)"
+                  loading="lazy"
+                  decoding="async"
+                  width="40"
+                  height="40"
+                />
+              </div>
+              <div class="skill-name">Flask</div>
+              <div class="skill-level">
+                <div class="skill-level-fill"></div>
+              </div>
+            </div>
+            <div class="skill-card-face skill-card-back">
+              <div class="skill-name">Flask</div>
+              <div class="skill-desc">
+                Lightweight Python APIs &amp; microservices with REST endpoints.
+              </div>
+            </div>
           </div>
         </div>
-        <div class="skill-card">
-          <span class="skill-icon">🎨</span>
-          <div class="skill-name">Tailwind CSS</div>
-          <div class="skill-desc">
-            Modern responsive UIs rapidly with utility-first approach.
+
+        <!-- MongoDB -->
+        <div
+          class="skill-card"
+          style="--skill-color: #47a248; --skill-pct: 80%"
+        >
+          <div class="skill-card-inner">
+            <div class="skill-card-face skill-card-front">
+              <div class="skill-logo-wrap">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg"
+                  alt="MongoDB"
+                  loading="lazy"
+                  decoding="async"
+                  width="40"
+                  height="40"
+                />
+              </div>
+              <div class="skill-name">MongoDB</div>
+              <div class="skill-level">
+                <div class="skill-level-fill"></div>
+              </div>
+            </div>
+            <div class="skill-card-face skill-card-back">
+              <div class="skill-name">MongoDB</div>
+              <div class="skill-desc">
+                Schema design, Mongoose, aggregations &amp; MongoDB Atlas cloud.
+              </div>
+            </div>
           </div>
         </div>
-        <div class="skill-card">
-          <span class="skill-icon">🔐</span>
-          <div class="skill-name">JWT Auth</div>
-          <div class="skill-desc">
-            Secure auth with token generation, verification & role-based
-            control.
+
+        <!-- PostgreSQL -->
+        <div
+          class="skill-card"
+          style="--skill-color: #336791; --skill-pct: 78%"
+        >
+          <div class="skill-card-inner">
+            <div class="skill-card-face skill-card-front">
+              <div class="skill-logo-wrap">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg"
+                  alt="PostgreSQL"
+                  loading="lazy"
+                  decoding="async"
+                  width="40"
+                  height="40"
+                />
+              </div>
+              <div class="skill-name">PostgreSQL</div>
+              <div class="skill-level">
+                <div class="skill-level-fill"></div>
+              </div>
+            </div>
+            <div class="skill-card-face skill-card-back">
+              <div class="skill-name">PostgreSQL</div>
+              <div class="skill-desc">
+                Relational schema design, complex queries &amp; data modelling.
+              </div>
+            </div>
           </div>
         </div>
-        <div class="skill-card">
-          <span class="skill-icon">🐳</span>
-          <div class="skill-name">Docker</div>
-          <div class="skill-desc">
-            Containerizing apps for consistent dev & deployment environments.
+
+        <!-- MySQL -->
+        <div
+          class="skill-card"
+          style="--skill-color: #4479a1; --skill-pct: 75%"
+        >
+          <div class="skill-card-inner">
+            <div class="skill-card-face skill-card-front">
+              <div class="skill-logo-wrap">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg"
+                  alt="MySQL"
+                  loading="lazy"
+                  decoding="async"
+                  width="40"
+                  height="40"
+                />
+              </div>
+              <div class="skill-name">MySQL</div>
+              <div class="skill-level">
+                <div class="skill-level-fill"></div>
+              </div>
+            </div>
+            <div class="skill-card-face skill-card-back">
+              <div class="skill-name">MySQL</div>
+              <div class="skill-desc">
+                Relational database design &amp; SQL query optimization.
+              </div>
+            </div>
           </div>
         </div>
-        <div class="skill-card">
-          <span class="skill-icon">🐙</span>
-          <div class="skill-name">Git & GitHub</div>
-          <div class="skill-desc">
-            Branching, rebasing, PRs & collaborative development workflows.
+
+        <!-- JavaScript -->
+        <div
+          class="skill-card"
+          style="--skill-color: #f7df1e; --skill-pct: 92%"
+        >
+          <div class="skill-card-inner">
+            <div class="skill-card-face skill-card-front">
+              <div class="skill-logo-wrap">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg"
+                  alt="JavaScript"
+                  loading="lazy"
+                  decoding="async"
+                  width="40"
+                  height="40"
+                />
+              </div>
+              <div class="skill-name">JavaScript</div>
+              <div class="skill-level">
+                <div class="skill-level-fill"></div>
+              </div>
+            </div>
+            <div class="skill-card-face skill-card-back">
+              <div class="skill-name">JavaScript</div>
+              <div class="skill-desc">
+                Modern ES6+: async/await, promises, destructuring &amp;
+                functional patterns.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TypeScript -->
+        <div
+          class="skill-card"
+          style="--skill-color: #3178c6; --skill-pct: 75%"
+        >
+          <div class="skill-card-inner">
+            <div class="skill-card-face skill-card-front">
+              <div class="skill-logo-wrap">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg"
+                  alt="TypeScript"
+                  loading="lazy"
+                  decoding="async"
+                  width="40"
+                  height="40"
+                />
+              </div>
+              <div class="skill-name">TypeScript</div>
+              <div class="skill-level">
+                <div class="skill-level-fill"></div>
+              </div>
+            </div>
+            <div class="skill-card-face skill-card-back">
+              <div class="skill-name">TypeScript</div>
+              <div class="skill-desc">
+                Type-safe code for better quality, fewer errors &amp; more
+                maintainable apps.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Python -->
+        <div
+          class="skill-card"
+          style="--skill-color: #3776ab; --skill-pct: 82%"
+        >
+          <div class="skill-card-inner">
+            <div class="skill-card-face skill-card-front">
+              <div class="skill-logo-wrap">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg"
+                  alt="Python"
+                  loading="lazy"
+                  decoding="async"
+                  width="40"
+                  height="40"
+                />
+              </div>
+              <div class="skill-name">Python</div>
+              <div class="skill-level">
+                <div class="skill-level-fill"></div>
+              </div>
+            </div>
+            <div class="skill-card-face skill-card-back">
+              <div class="skill-name">Python</div>
+              <div class="skill-desc">
+                Backend development, scripting &amp; machine learning workflows.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PHP -->
+        <div
+          class="skill-card"
+          style="--skill-color: #777bb4; --skill-pct: 65%"
+        >
+          <div class="skill-card-inner">
+            <div class="skill-card-face skill-card-front">
+              <div class="skill-logo-wrap">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg"
+                  alt="PHP"
+                  loading="lazy"
+                  decoding="async"
+                  width="40"
+                  height="40"
+                />
+              </div>
+              <div class="skill-name">PHP</div>
+              <div class="skill-level">
+                <div class="skill-level-fill"></div>
+              </div>
+            </div>
+            <div class="skill-card-face skill-card-back">
+              <div class="skill-name">PHP</div>
+              <div class="skill-desc">
+                Server-side scripting &amp; dynamic web application logic.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- HTML5 -->
+        <div
+          class="skill-card"
+          style="--skill-color: #e34f26; --skill-pct: 95%"
+        >
+          <div class="skill-card-inner">
+            <div class="skill-card-face skill-card-front">
+              <div class="skill-logo-wrap">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg"
+                  alt="HTML5"
+                  loading="lazy"
+                  decoding="async"
+                  width="40"
+                  height="40"
+                />
+              </div>
+              <div class="skill-name">HTML5</div>
+              <div class="skill-level">
+                <div class="skill-level-fill"></div>
+              </div>
+            </div>
+            <div class="skill-card-face skill-card-back">
+              <div class="skill-name">HTML5</div>
+              <div class="skill-desc">
+                Semantic, accessible markup for modern web applications.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CSS3 -->
+        <div
+          class="skill-card"
+          style="--skill-color: #1572b6; --skill-pct: 90%"
+        >
+          <div class="skill-card-inner">
+            <div class="skill-card-face skill-card-front">
+              <div class="skill-logo-wrap">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg"
+                  alt="CSS3"
+                  loading="lazy"
+                  decoding="async"
+                  width="40"
+                  height="40"
+                />
+              </div>
+              <div class="skill-name">CSS3</div>
+              <div class="skill-level">
+                <div class="skill-level-fill"></div>
+              </div>
+            </div>
+            <div class="skill-card-face skill-card-back">
+              <div class="skill-name">CSS3</div>
+              <div class="skill-desc">
+                Responsive layouts, animations &amp; modern styling techniques.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tailwind CSS -->
+        <div
+          class="skill-card"
+          style="--skill-color: #06b6d4; --skill-pct: 88%"
+        >
+          <div class="skill-card-inner">
+            <div class="skill-card-face skill-card-front">
+              <div class="skill-logo-wrap">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg"
+                  alt="Tailwind CSS"
+                  loading="lazy"
+                  decoding="async"
+                  width="40"
+                  height="40"
+                />
+              </div>
+              <div class="skill-name">Tailwind CSS</div>
+              <div class="skill-level">
+                <div class="skill-level-fill"></div>
+              </div>
+            </div>
+            <div class="skill-card-face skill-card-back">
+              <div class="skill-name">Tailwind CSS</div>
+              <div class="skill-desc">
+                Modern responsive UIs rapidly with a utility-first approach.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vite -->
+        <div
+          class="skill-card"
+          style="--skill-color: #646cff; --skill-pct: 80%"
+        >
+          <div class="skill-card-inner">
+            <div class="skill-card-face skill-card-front">
+              <div class="skill-logo-wrap">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitejs/vitejs-original.svg"
+                  alt="Vite"
+                  loading="lazy"
+                  decoding="async"
+                  width="40"
+                  height="40"
+                />
+              </div>
+              <div class="skill-name">Vite</div>
+              <div class="skill-level">
+                <div class="skill-level-fill"></div>
+              </div>
+            </div>
+            <div class="skill-card-face skill-card-back">
+              <div class="skill-name">Vite</div>
+              <div class="skill-desc">
+                Lightning-fast dev server &amp; optimized production builds.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- JWT Auth -->
+        <div
+          class="skill-card"
+          style="--skill-color: #fb015b; --skill-pct: 82%"
+        >
+          <div class="skill-card-inner">
+            <div class="skill-card-face skill-card-front">
+              <div class="skill-logo-wrap">
+                <svg
+                  width="40"
+                  height="40"
+                  viewBox="0 0 40 40"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <rect
+                    x="4"
+                    y="18"
+                    width="32"
+                    height="20"
+                    rx="4"
+                    fill="#fb015b"
+                    opacity="0.15"
+                    stroke="#fb015b"
+                    stroke-width="1.5"
+                  />
+                  <path
+                    d="M12 18V13C12 8.58 15.58 5 20 5C24.42 5 28 8.58 28 13V18"
+                    stroke="#fb015b"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                  <circle cx="20" cy="28" r="3" fill="#fb015b" />
+                  <line
+                    x1="20"
+                    y1="31"
+                    x2="20"
+                    y2="34"
+                    stroke="#fb015b"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+              <div class="skill-name">JWT Auth</div>
+              <div class="skill-level">
+                <div class="skill-level-fill"></div>
+              </div>
+            </div>
+            <div class="skill-card-face skill-card-back">
+              <div class="skill-name">JWT Auth</div>
+              <div class="skill-desc">
+                Secure auth with token generation, verification &amp; role-based
+                control.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Docker -->
+        <div
+          class="skill-card"
+          style="--skill-color: #2496ed; --skill-pct: 70%"
+        >
+          <div class="skill-card-inner">
+            <div class="skill-card-face skill-card-front">
+              <div class="skill-logo-wrap">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg"
+                  alt="Docker"
+                  loading="lazy"
+                  decoding="async"
+                  width="40"
+                  height="40"
+                />
+              </div>
+              <div class="skill-name">Docker</div>
+              <div class="skill-level">
+                <div class="skill-level-fill"></div>
+              </div>
+            </div>
+            <div class="skill-card-face skill-card-back">
+              <div class="skill-name">Docker</div>
+              <div class="skill-desc">
+                Containerizing apps for consistent dev &amp; deployment
+                environments.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Git & GitHub -->
+        <div
+          class="skill-card"
+          style="--skill-color: #f05032; --skill-pct: 90%"
+        >
+          <div class="skill-card-inner">
+            <div class="skill-card-face skill-card-front">
+              <div class="skill-logo-wrap">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg"
+                  alt="Git"
+                  loading="lazy"
+                  decoding="async"
+                  width="40"
+                  height="40"
+                />
+              </div>
+              <div class="skill-name">Git &amp; GitHub</div>
+              <div class="skill-level">
+                <div class="skill-level-fill"></div>
+              </div>
+            </div>
+            <div class="skill-card-face skill-card-back">
+              <div class="skill-name">Git &amp; GitHub</div>
+              <div class="skill-desc">
+                Branching, rebasing, PRs &amp; collaborative development
+                workflows.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Postman -->
+        <div
+          class="skill-card"
+          style="--skill-color: #ff6c37; --skill-pct: 85%"
+        >
+          <div class="skill-card-inner">
+            <div class="skill-card-face skill-card-front">
+              <div class="skill-logo-wrap">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg"
+                  alt="Postman"
+                  loading="lazy"
+                  decoding="async"
+                  width="40"
+                  height="40"
+                />
+              </div>
+              <div class="skill-name">Postman</div>
+              <div class="skill-level">
+                <div class="skill-level-fill"></div>
+              </div>
+            </div>
+            <div class="skill-card-face skill-card-back">
+              <div class="skill-name">Postman</div>
+              <div class="skill-desc">
+                API testing, request collections &amp; automated test scripting.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Jest -->
+        <div
+          class="skill-card"
+          style="--skill-color: #c21325; --skill-pct: 82%"
+        >
+          <div class="skill-card-inner">
+            <div class="skill-card-face skill-card-front">
+              <div class="skill-logo-wrap">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jest/jest-plain.svg"
+                  alt="Jest"
+                  loading="lazy"
+                  decoding="async"
+                  width="40"
+                  height="40"
+                />
+              </div>
+              <div class="skill-name">Jest &amp; Supertest</div>
+              <div class="skill-level">
+                <div class="skill-level-fill"></div>
+              </div>
+            </div>
+            <div class="skill-card-face skill-card-back">
+              <div class="skill-name">Jest &amp; Supertest</div>
+              <div class="skill-desc">
+                Unit, functional &amp; regression testing with strong coverage.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- scikit-learn / ML -->
+        <div
+          class="skill-card"
+          style="--skill-color: #f7931e; --skill-pct: 75%"
+        >
+          <div class="skill-card-inner">
+            <div class="skill-card-face skill-card-front">
+              <div class="skill-logo-wrap">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/scikitlearn/scikitlearn-original.svg"
+                  alt="scikit-learn"
+                  loading="lazy"
+                  decoding="async"
+                  width="40"
+                  height="40"
+                />
+              </div>
+              <div class="skill-name">scikit-learn</div>
+              <div class="skill-level">
+                <div class="skill-level-fill"></div>
+              </div>
+            </div>
+            <div class="skill-card-face skill-card-back">
+              <div class="skill-name">scikit-learn</div>
+              <div class="skill-desc">
+                Model training, evaluation &amp; deployment with XGBoost.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- pandas / NumPy -->
+        <div
+          class="skill-card"
+          style="--skill-color: #150458; --skill-pct: 78%"
+        >
+          <div class="skill-card-inner">
+            <div class="skill-card-face skill-card-front">
+              <div class="skill-logo-wrap">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pandas/pandas-original.svg"
+                  alt="pandas"
+                  loading="lazy"
+                  decoding="async"
+                  width="40"
+                  height="40"
+                />
+              </div>
+              <div class="skill-name">pandas &amp; NumPy</div>
+              <div class="skill-level">
+                <div class="skill-level-fill"></div>
+              </div>
+            </div>
+            <div class="skill-card-face skill-card-back">
+              <div class="skill-name">pandas &amp; NumPy</div>
+              <div class="skill-desc">
+                Data wrangling, analysis &amp; numerical computing for ML
+                pipelines.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- OpenCV / Jupyter -->
+        <div
+          class="skill-card"
+          style="--skill-color: #f37626; --skill-pct: 70%"
+        >
+          <div class="skill-card-inner">
+            <div class="skill-card-face skill-card-front">
+              <div class="skill-logo-wrap">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jupyter/jupyter-original.svg"
+                  alt="Jupyter"
+                  loading="lazy"
+                  decoding="async"
+                  width="40"
+                  height="40"
+                />
+              </div>
+              <div class="skill-name">Jupyter &amp; OpenCV</div>
+              <div class="skill-level">
+                <div class="skill-level-fill"></div>
+              </div>
+            </div>
+            <div class="skill-card-face skill-card-back">
+              <div class="skill-name">Jupyter &amp; OpenCV</div>
+              <div class="skill-desc">
+                Model prototyping, image processing &amp; interactive
+                experimentation.
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1200,7 +2129,7 @@
           </div>
           <div class="project-links">
             <a
-              href="https://muneebhussain53.netlify.app"
+              href="https://portfolio-website-mauve-phi.vercel.app/"
               target="_blank"
               class="link-live"
               >Live Demo ↗</a
@@ -1344,47 +2273,50 @@
     </footer>
 
     <script>
-      // Custom cursor
-      const cursor = document.getElementById("cursor");
-      const ring = document.getElementById("cursorRing");
-      let mouseX = 0,
-        mouseY = 0,
-        ringX = 0,
-        ringY = 0;
+      // Theme toggle
+      const themeToggle = document.getElementById("themeToggle");
+      const storedTheme = localStorage.getItem("portfolio-theme");
+      const prefersLight = window.matchMedia(
+        "(prefers-color-scheme: light)",
+      ).matches;
 
-      document.addEventListener("mousemove", (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-        cursor.style.left = mouseX - 5 + "px";
-        cursor.style.top = mouseY - 5 + "px";
+      const applyTheme = (theme) => {
+        if (theme === "light") {
+          document.body.dataset.theme = "light";
+          themeToggle.textContent = "Dark mode";
+        } else {
+          document.body.removeAttribute("data-theme");
+          themeToggle.textContent = "Light mode";
+        }
+      };
+
+      applyTheme(storedTheme || (prefersLight ? "light" : "dark"));
+
+      themeToggle.addEventListener("click", () => {
+        const nextTheme =
+          document.body.dataset.theme === "light" ? "dark" : "light";
+        localStorage.setItem("portfolio-theme", nextTheme);
+        applyTheme(nextTheme);
       });
 
-      function animateRing() {
-        ringX += (mouseX - ringX - 18) * 0.12;
-        ringY += (mouseY - ringY - 18) * 0.12;
-        ring.style.left = ringX + "px";
-        ring.style.top = ringY + "px";
-        requestAnimationFrame(animateRing);
-      }
-      animateRing();
+      // Custom cursor — a single lightweight dot, no ring, no blend mode.
+      // Only runs on devices with a real pointer (skips touch entirely).
+      const supportsHover = window.matchMedia(
+        "(hover: hover) and (pointer: fine)",
+      ).matches;
+      const cursor = document.getElementById("cursor");
 
-      // Cursor scale on hover
-      document
-        .querySelectorAll(
-          "a, button, .skill-card, .project-card, .achievement-card, .edu-card, .contact-card",
-        )
-        .forEach((el) => {
-          el.addEventListener("mouseenter", () => {
-            cursor.style.transform = "scale(2)";
-            ring.style.transform = "scale(1.5)";
-            ring.style.opacity = "0.8";
-          });
-          el.addEventListener("mouseleave", () => {
-            cursor.style.transform = "scale(1)";
-            ring.style.transform = "scale(1)";
-            ring.style.opacity = "0.5";
-          });
-        });
+      if (supportsHover) {
+        document.addEventListener(
+          "mousemove",
+          (e) => {
+            cursor.style.transform = `translate3d(${e.clientX - 4}px, ${e.clientY - 4}px, 0)`;
+          },
+          { passive: true },
+        );
+      } else {
+        cursor.style.display = "none";
+      }
 
       // Scroll reveal
       const observer = new IntersectionObserver(
@@ -1393,10 +2325,16 @@
             if (entry.isIntersecting) {
               entry.target.style.opacity = "1";
               entry.target.style.transform = "translateY(0)";
+              // trigger skill level bar fill
+              if (entry.target.classList.contains("skill-card")) {
+                entry.target.classList.add("revealed");
+              }
+              // once revealed, stop watching this element
+              observer.unobserve(entry.target);
             }
           });
         },
-        { threshold: 0.1 },
+        { threshold: 0.15 },
       );
 
       document
@@ -1406,7 +2344,7 @@
         .forEach((el, i) => {
           el.style.opacity = "0";
           el.style.transform = "translateY(30px)";
-          el.style.transition = `opacity 0.5s ${i * 0.05}s ease, transform 0.5s ${i * 0.05}s ease`;
+          el.style.transition = `opacity 0.5s ${Math.min(i * 0.03, 0.6)}s ease, transform 0.5s ${Math.min(i * 0.03, 0.6)}s ease`;
           observer.observe(el);
         });
     </script>
