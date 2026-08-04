@@ -1190,7 +1190,7 @@
     <!-- STATS -->
     <div class="stats-bar">
       <div class="stat-item">
-        <div class="stat-num">4+</div>
+        <div class="stat-num" id="statProjects">4+</div>
         <div class="stat-label">Projects Built</div>
       </div>
       <div class="stat-item">
@@ -1198,7 +1198,7 @@
         <div class="stat-label">Dechthon 2025</div>
       </div>
       <div class="stat-item">
-        <div class="stat-num">10+</div>
+        <div class="stat-num" id="statSkills">20+</div>
         <div class="stat-label">Tech Skills</div>
       </div>
       <div class="stat-item">
@@ -2317,6 +2317,15 @@
       } else {
         cursor.style.display = "none";
       }
+
+      // Auto-count stats — always reflects the real number of cards on the
+      // page, so these numbers never go stale as skills/projects are added.
+      const skillCount = document.querySelectorAll(".skill-card").length;
+      const projectCount = document.querySelectorAll(".project-card").length;
+      const statSkills = document.getElementById("statSkills");
+      const statProjects = document.getElementById("statProjects");
+      if (statSkills) statSkills.textContent = `${skillCount}+`;
+      if (statProjects) statProjects.textContent = `${projectCount}+`;
 
       // Scroll reveal
       const observer = new IntersectionObserver(
